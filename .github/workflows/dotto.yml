@@ -1,0 +1,13 @@
+on:
+  pull_request:
+  merge_group:
+jobs:
+  dotto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: natalietdg/dotto-for-jira/action@v1
+        with:
+          url: ${{ secrets.DOTTO_URL }}
+          secret: ${{ secrets.DOTTO_SECRET }}

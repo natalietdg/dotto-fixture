@@ -2,10 +2,10 @@
 export interface OrderDto {
   id: string;
   price: number;
-  currency: string;
+  currency?: string;
 }
 
 export interface InvoiceDto {
   order: OrderDto;
-  issuedAt: string;
+  issuedAt: string | number;
 }
